@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-9411-prt-cip
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.prtcipindustryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-9411-prt-cip")
+  (:iri-base "https://itonami.cloud/ns/prt-cip-industry-rule-catalog#")
+
+  (class :prt-cip-industry-rule-catalog/IndustryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:prt-cip-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :prt-cip-industry-rule-catalog/ruleId)
+    (:required [:prt-cip-industry-rule-catalog/ruleId :prt-cip-industry-rule-catalog/ruleTitle :prt-cip-industry-rule-catalog/sourceQuote :prt-cip-industry-rule-catalog/sourceUrl :prt-cip-industry-rule-catalog/isicCode :prt-cip-industry-rule-catalog/iso3166Code :prt-cip-industry-rule-catalog/lastVerifiedAt])
+    (:invariant "sourceQuote != nil AND sourceUrl matches URL pattern AND (now - lastVerifiedAt) < 90d")
+    (:meaning "Enforces that every IndustryRule carries a non-empty sourceQuote and sourceUrl, and that lastVerifiedAt is within the acceptable verificatio"))
+
+  (class :prt-cip-industry-rule-catalog/AssociationMember
+    (:extends [:kotoba/Resource])
+    (:implements [:prt-cip-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :prt-cip-industry-rule-catalog/memberId)
+    (:required [:prt-cip-industry-rule-catalog/memberId :prt-cip-industry-rule-catalog/memberName :prt-cip-industry-rule-catalog/membershipTier :prt-cip-industry-rule-catalog/joinedAt :prt-cip-industry-rule-catalog/municipalityCode :prt-cip-industry-rule-catalog/isActive])
+    (:invariant "membershipTier IN {'pleno','associado','correspondente'} AND isActive transition implies AuditLedgerEntry exists")
+    (:meaning "Guarantees that membershipTier values conform to the CIP taxonomy and that isActive transitions are logged in the audit ledger."))
+
+  (class :prt-cip-industry-rule-catalog/ComplianceObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:prt-cip-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :prt-cip-industry-rule-catalog/obligationId)
+    (:required [:prt-cip-industry-rule-catalog/obligationId :prt-cip-industry-rule-catalog/obligationDescription :prt-cip-industry-rule-catalog/severityLevel :prt-cip-industry-rule-catalog/deadlineDays :prt-cip-industry-rule-catalog/isEnforced :prt-cip-industry-rule-catalog/lastAuditAt :prt-cip-industry-rule-catalog/ruleId :prt-cip-industry-rule-catalog/memberId :prt-cip-industry-rule-catalog/ledgerEntryId])
+    (:invariant "severityLevel(new) <= severityLevel(old) OR exists AuditLedgerEntry with auditResult='severity-change-approved'")
+    (:meaning "Prevents downgrade of severityLevel without a corresponding audit entry documenting the change rationale."))
+
+  (class :prt-cip-industry-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:prt-cip-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :prt-cip-industry-rule-catalog/ledgerEntryId)
+    (:required [:prt-cip-industry-rule-catalog/ledgerEntryId :prt-cip-industry-rule-catalog/auditResult :prt-cip-industry-rule-catalog/evidenceHash :prt-cip-industry-rule-catalog/auditedAt :prt-cip-industry-rule-catalog/auditorId :prt-cip-industry-rule-catalog/confidenceScore])
+    (:invariant "UPDATE on evidenceHash, auditedAt, auditResult is forbidden after initial INSERT")
+    (:meaning "Ensures that once an AuditLedgerEntry is recorded, its evidenceHash, auditedAt, and auditResult fields cannot be modified."))
+
+  (class :prt-cip-industry-rule-catalog/MunicipalityRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:prt-cip-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :prt-cip-industry-rule-catalog/municipalityId)
+    (:required [:prt-cip-industry-rule-catalog/municipalityId :prt-cip-industry-rule-catalog/municipalityName :prt-cip-industry-rule-catalog/regionCode :prt-cip-industry-rule-catalog/memberDensity :prt-cip-industry-rule-catalog/populationCount :prt-cip-industry-rule-catalog/lastUpdatedAt :prt-cip-industry-rule-catalog/memberId])
+    (:invariant "siblingIso3166 != 'PRT' AND adrReference resolves to existing ADR file")
+    (:meaning "Validates that a FederationLink points to a sibling repository with matching ISIC code and that the ADR reference resolves to an existing do"))
+
+  (class :prt-cip-industry-rule-catalog/FederationLink
+    (:extends [:kotoba/Resource])
+    (:implements [:prt-cip-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :prt-cip-industry-rule-catalog/federationLinkId)
+    (:required [:prt-cip-industry-rule-catalog/federationLinkId :prt-cip-industry-rule-catalog/siblingRepoSlug :prt-cip-industry-rule-catalog/siblingIso3166 :prt-cip-industry-rule-catalog/linkType :prt-cip-industry-rule-catalog/adrReference :prt-cip-industry-rule-catalog/ruleId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A cross-repository link to a sibling ISIC-9411 association catalog (e.g., Poland, UK, Uruguay)."))
+
+  (relation :prt-cip-industry-rule-catalog/ruleImposesObligation
+    (:from :prt-cip-industry-rule-catalog/IndustryRule)
+    (:to :prt-cip-industry-rule-catalog/ComplianceObligation)
+    (:foreign-key :prt-cip-industry-rule-catalog/ruleId))
+
+  (relation :prt-cip-industry-rule-catalog/memberSubjectToObligation
+    (:from :prt-cip-industry-rule-catalog/AssociationMember)
+    (:to :prt-cip-industry-rule-catalog/ComplianceObligation)
+    (:foreign-key :prt-cip-industry-rule-catalog/memberId))
+
+  (relation :prt-cip-industry-rule-catalog/auditVerifiesObligation
+    (:from :prt-cip-industry-rule-catalog/AuditLedgerEntry)
+    (:to :prt-cip-industry-rule-catalog/ComplianceObligation)
+    (:foreign-key :prt-cip-industry-rule-catalog/ledgerEntryId))
+
+  (relation :prt-cip-industry-rule-catalog/memberLocatedInMunicipality
+    (:from :prt-cip-industry-rule-catalog/AssociationMember)
+    (:to :prt-cip-industry-rule-catalog/MunicipalityRecord)
+    (:foreign-key :prt-cip-industry-rule-catalog/memberId))
+
+  (relation :prt-cip-industry-rule-catalog/catalogFederatesWithSibling
+    (:from :prt-cip-industry-rule-catalog/IndustryRule)
+    (:to :prt-cip-industry-rule-catalog/FederationLink)
+    (:foreign-key :prt-cip-industry-rule-catalog/ruleId))
+
+  (action :prt-cip-industry-rule-catalog/verify-rule-source-reachability
+    (:target :prt-cip-industry-rule-catalog/IndustryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-fetches the sourceUrl for an IndustryRule, confirms HTTP 200, and validates that the sourceQuote still appears verbatim in the response body. Updates lastVerifiedAt on success o"))
+
+  (action :prt-cip-industry-rule-catalog/register-association-member
+    (:target :prt-cip-industry-rule-catalog/AssociationMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new AssociationMember record with validated membershipTier and municipalityCode, linking the member to their governing municipality record."))
+
+  (action :prt-cip-industry-rule-catalog/record-compliance-audit
+    (:target :prt-cip-industry-rule-catalog/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable AuditLedgerEntry against a specific ComplianceObligation, computing the evidenceHash and setting the auditedAt timestamp."))
+
+  (action :prt-cip-industry-rule-catalog/refresh-municipality-density
+    (:target :prt-cip-industry-rule-catalog/MunicipalityRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recalculates memberDensity for a MunicipalityRecord by counting active AssociationMember records linked to that municipality and updating the lastUpdatedAt timestamp."))
+
+  (action :prt-cip-industry-rule-catalog/establish-federation-link
+    (:target :prt-cip-industry-rule-catalog/FederationLink)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new FederationLink record connecting this CIP catalog to a sibling ISIC-9411 association repository, validating the siblingIso3166 and adrReference fields."))
+
+)
