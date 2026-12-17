@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IndustryRule } from './IndustryRule.js';
+import type { Assoc9411PrtCipSchemeEntry } from './Assoc9411PrtCipSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FederationLink {
+export namespace Assoc9411PrtCipReceipt {
   export type PropertyKeys =
-    | 'adrReference'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'federationLinkId'
     | 'governanceStatus'
-    | 'linkType'
-    | 'ruleId'
-    | 'siblingIso3166'
-    | 'siblingRepoSlug'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly federatedCatalog: $SingleLinkAccessor<IndustryRule>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc9411PrtCipSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdrReference'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly adrReference: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,39 +64,45 @@ export namespace FederationLink {
     /**
      *   property status: active
      *
-     *   display name: 'FederationLinkId'
-     */
-    readonly federationLinkId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LinkType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly linkType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'ReceiptId'
      */
-    readonly ruleId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SiblingIso3166'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly siblingIso3166: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiblingRepoSlug'
+     *   display name: 'RootCid'
      */
-    readonly siblingRepoSlug: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace FederationLink {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FederationLink, FederationLink.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc9411PrtCipReceipt, Assoc9411PrtCipReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FederationLink.Props = keyof FederationLink.Props,
-  > = $Osdk.Instance<FederationLink, OPTIONS, K>;
+    K extends keyof Assoc9411PrtCipReceipt.Props = keyof Assoc9411PrtCipReceipt.Props,
+  > = $Osdk.Instance<Assoc9411PrtCipReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FederationLink.Props = keyof FederationLink.Props,
+    K extends keyof Assoc9411PrtCipReceipt.Props = keyof Assoc9411PrtCipReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FederationLink extends $ObjectTypeDefinition {
+export interface Assoc9411PrtCipReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FederationLink';
-  primaryKeyApiName: 'federationLinkId';
+  apiName: 'Assoc9411PrtCipReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FederationLink.ObjectSet;
-    props: FederationLink.Props;
-    linksType: FederationLink.Links;
-    strictProps: FederationLink.StrictProps;
-    requiredProps: 'federationLinkId';
-    apiName: 'FederationLink';
-    description: 'A cross-repository link to a sibling ISIC-9411 association catalog (e.g., Poland, UK, Uruguay).';
-    displayName: 'Federation Link';
+    objectSet: Assoc9411PrtCipReceipt.ObjectSet;
+    props: Assoc9411PrtCipReceipt.Props;
+    linksType: Assoc9411PrtCipReceipt.Links;
+    strictProps: Assoc9411PrtCipReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc9411PrtCipReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-PRT-CIP.';
+    displayName: 'ASSOC-9411-PRT-CIP Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface FederationLink extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      federatedCatalog: $ObjectMetadata.Link<IndustryRule, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc9411PrtCipSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'federationLinkId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdrReference'
+       *   display name: 'CanonicalTargetId'
        */
-      adrReference: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,39 +199,45 @@ export interface FederationLink extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FederationLinkId'
-       */
-      federationLinkId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LinkType'
+       *   display name: 'OntologyVerificationState'
        */
-      linkType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'ReceiptId'
        */
-      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiblingIso3166'
+       *   display name: 'RepositoryAnchorId'
        */
-      siblingIso3166: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiblingRepoSlug'
+       *   display name: 'RootCid'
        */
-      siblingRepoSlug: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface FederationLink extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FederationLink';
+    rid: 'ri.Assoc9411PrtCipReceipt';
     status: 'ACTIVE';
-    titleProperty: 'federationLinkId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FederationLink = {
+export const Assoc9411PrtCipReceipt = {
   type: 'object',
-  apiName: 'FederationLink',
+  apiName: 'Assoc9411PrtCipReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'federationLinkId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FederationLink',
+    rid: 'ri.Assoc9411PrtCipReceipt',
   },
-} satisfies FederationLink & { internalDoNotUseMetadata: { rid: string } } as FederationLink;
+} satisfies Assoc9411PrtCipReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc9411PrtCipReceipt;
