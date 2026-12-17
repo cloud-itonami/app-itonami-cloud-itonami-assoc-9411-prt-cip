@@ -1,5 +1,3 @@
-export { establishFederationLink } from './actions/establishFederationLink.js';
-export { recordComplianceAudit } from './actions/recordComplianceAudit.js';
-export { refreshMunicipalityDensity } from './actions/refreshMunicipalityDensity.js';
-export { registerAssociationMember } from './actions/registerAssociationMember.js';
-export { verifyRuleSourceReachability } from './actions/verifyRuleSourceReachability.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
